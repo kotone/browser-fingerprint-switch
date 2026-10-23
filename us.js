@@ -1,0 +1,1 @@
+globalThis[Symbol.for('regional-fingerprint.apply.v1')]({languages:['en-US','en'],timeZone:'America/New_York'});

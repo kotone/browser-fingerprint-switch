@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "网站指纹切换器",
+  "version": "1.1.0",
+  "minimum_chrome_version": "120",
+  "description": "按域名切换默认、美国和日本区域指纹配置。",
+  "permissions": [
+    "storage",
+    "scripting",
+    "declarativeNetRequest",
+    "userScripts"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}
