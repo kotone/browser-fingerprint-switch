@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>网站指纹切换器</title>
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <body class="popup-body">
+    <div class="popup-head">
+      <div class="title-group">
+        <h2>网站指纹切换器</h2>
+        <span id="globalBadge" class="badge">v2.0</span>
+      </div>
+      <label class="switch-wrap" title="全局开关">
+        <span class="switch">
+          <input type="checkbox" id="globalToggle" aria-label="全局开关" />
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <div id="errorBanner" class="alert alert-err" hidden></div>
+
+    <div class="site-box">
+      <div id="siteHost" class="site-host">正在检测当前标签页...</div>
+      <div id="siteSummary" class="muted"></div>
+    </div>
+
+    <div id="siteControls" hidden>
+      <div class="muted">快捷切换当前网站地区</div>
+      <div id="regionGrid" class="region-grid"></div>
+
+      <div class="popup-row">
+        <label for="siteLevel" class="muted">防护等级</label>
+        <select id="siteLevel" aria-label="单站防护等级">
+          <option value="inherit">跟随全局默认</option>
+          <option value="standard">标准区域</option>
+          <option value="enhanced">增强定位与防泄露</option>
+          <option value="full">深度全维指纹</option>
+        </select>
+      </div>
+      <div id="levelHint" class="level-hint"></div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="autoReload" checked />
+        <span>应用后自动刷新当前网页</span>
+      </label>
+
+      <button id="applyBtn" class="btn btn-primary btn-block">应用到当前网站</button>
+      <div id="popupStatus" class="status-line" role="status"></div>
+    </div>
+
+    <div style="margin-top: 12px">
+      <button id="openOptions" class="btn btn-block">管理全部规则与设置</button>
+    </div>
+    <p class="muted" style="margin-top: 8px; font-size: 11px">
+      区域模拟不改变网络出口 IP，不隔离 Cookie 或账号登录态。
+    </p>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

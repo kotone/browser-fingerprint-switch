@@ -1,25 +1,27 @@
 {
   "manifest_version": 3,
   "name": "网站指纹切换器",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "minimum_chrome_version": "120",
-  "description": "按域名切换默认、美国和日本区域指纹配置。",
+  "description": "按网站预设切换地区环境与三档防护等级（标准区域 / 增强定位防泄露 / 深度全维指纹）。",
   "permissions": [
     "storage",
     "scripting",
     "declarativeNetRequest",
-    "userScripts"
+    "userScripts",
+    "privacy",
+    "tabs"
   ],
   "host_permissions": [
     "http://*/*",
     "https://*/*"
   ],
   "background": {
-    "service_worker": "background.js",
+    "service_worker": "src/background/service-worker.js",
     "type": "module"
   },
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "src/ui/popup.html"
   },
-  "options_page": "options.html"
+  "options_page": "src/ui/options.html"
 }

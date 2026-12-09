@@ -1,1 +1,0 @@
-globalThis[Symbol.for('regional-fingerprint.apply.v1')]({languages:['ja-JP','ja'],timeZone:'Asia/Tokyo'});

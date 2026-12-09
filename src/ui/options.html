@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>网站指纹切换器 · 设置</title>
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header-bar">
+        <div class="title-group">
+          <h1>网站指纹切换器</h1>
+          <span class="badge badge-accent">v2.0</span>
+          <span id="saveStateBadge" class="badge badge-ok" hidden>已自动保存</span>
+        </div>
+        <div class="header-actions">
+          <label class="switch-wrap">
+            <span class="switch">
+              <input type="checkbox" id="globalEnabled" aria-label="全局启用规则" />
+              <span class="slider"></span>
+            </span>
+            <span id="globalLabel">全局启用</span>
+          </label>
+          <button id="exportBtn" class="btn btn-sm" type="button">导出 JSON</button>
+          <button id="importBtn" class="btn btn-sm" type="button">导入 JSON</button>
+          <input id="importFile" type="file" accept=".json,application/json" hidden />
+        </div>
+      </header>
+
+      <div id="globalAlert" class="alert alert-err" hidden></div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">全局默认防护等级</h2>
+            <p class="muted">所有未单独覆盖等级的网站规则都会默认采用此档位；默认推荐使用「增强定位与防泄露」。</p>
+          </div>
+        </div>
+        <div id="levelGrid" class="level-grid"></div>
+        <details class="help-details">
+          <summary>为什么默认推荐「增强定位与防泄露」，而不建议将「深度全维指纹」设为全局默认？</summary>
+          <ul>
+            <li><strong>避免自相矛盾触发风控：</strong>浏览器扩展无法改变真实显示器尺寸与底层 GPU 能力；若模拟分辨率小于实际大屏窗口（如 <code>window.outerWidth &gt; screen.width</code>）或显卡名与底层能力不匹配，强风控站点（如 Cloudflare、银行、登录页）反而更容易弹验证码。</li>
+            <li><strong>减少性能与兼容性副作用：</strong>Canvas/WebGL/Audio 微扰需要离屏拷贝与像素处理，对在线作图、地图、网页游戏、PDF 或复杂图形验证码可能造成卡顿或异常。</li>
+            <li><strong>推荐用法：</strong>全局保持「增强定位与防泄露」（语言/时区/城市坐标/防 WebRTC 泄露已完整覆盖，最像真实本地用户）；仅对明确需要跨站防硬件追踪的特定网站，在规则行或弹窗中单独切到「深度全维指纹」。</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">网站规则（最多 200 条）</h2>
+            <p class="muted">
+              优先级：域名规则始终优先（越长越优先）&gt; 通配符与主机名正则（按列表从上到下优先）。将地区设为「当前环境」可作为排除规则。
+            </p>
+          </div>
+          <span id="userScriptsBadge" class="badge">检测中...</span>
+        </div>
+
+        <div id="userScriptsWarn" class="alert alert-warn" hidden>
+          当前包含通配符或正则规则，但「允许用户脚本」未开启：请前往
+          <code>chrome://extensions</code> → 本扩展详情 → 开启“允许用户脚本”（Chrome 138+；旧版请开启开发者模式），开启后刷新本页或修改任意项将自动应用。
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button id="addRule" class="btn" type="button">+ 添加网站规则</button>
+            <button id="addGoogle" class="btn" type="button">+ 添加 Google 常用域名</button>
+          </div>
+          <div class="toolbar-group">
+            <input id="filterInput" type="text" placeholder="搜索域名、备注或地区..." aria-label="过滤规则" />
+          </div>
+        </div>
+
+        <div id="rulesList" class="rules-list"></div>
+        <div id="status" class="status-line" role="status"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">实时匹配测试</h2>
+            <p class="muted">输入网址或主机名，实时查看命中的规则、地区与生效防护等级。</p>
+          </div>
+        </div>
+        <div class="toolbar" style="margin-bottom: 0">
+          <div class="toolbar-group" style="flex: 1">
+            <input
+              id="testHost"
+              type="text"
+              style="flex: 1; min-width: 240px"
+              placeholder="输入网址或主机名，例如 mail.google.co.jp"
+              aria-label="测试网址"
+            />
+            <button id="testBtn" class="btn" type="button">测试匹配</button>
+          </div>
+        </div>
+        <div id="testResult" class="status-line" role="status"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">内置 6 大地区预设一览</h2>
+            <p class="muted">预设已内置语言、Accept-Language、IANA 时区（自动计算夏令时）与城市坐标，无需手工填写。</p>
+          </div>
+        </div>
+        <div id="presetGrid" class="preset-grid"></div>
+      </section>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

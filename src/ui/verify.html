@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>指纹一致性自检台 · v2.0</title>
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header-bar">
+        <div class="title-group">
+          <h1>指纹一致性自检台</h1>
+          <span class="badge badge-accent">v2.0</span>
+        </div>
+        <div class="header-actions">
+          <button id="rerunBtn" class="btn btn-primary" type="button">重新全部检测</button>
+        </div>
+      </header>
+
+      <div class="alert alert-info">
+        请通过本地 HTTP 服务访问本页面（例如 <code>http://localhost:8080/src/ui/verify.html</code>）并在扩展中为
+        <code>localhost</code> 配置对应地区与防护等级。请求头请在浏览器 DevTools → Network 中对照查看。
+      </div>
+
+      <section class="verify-grid">
+        <article class="verify-item">
+          <div class="card-header">
+            <h2 class="card-title">1. 语言与 Intl 全家桶</h2>
+            <span id="badgeIntl" class="badge">检测中</span>
+          </div>
+          <pre id="outIntl"></pre>
+        </article>
+
+        <article class="verify-item">
+          <div class="card-header">
+            <h2 class="card-title">2. Date 全家桶与夏令时</h2>
+            <span id="badgeDate" class="badge">检测中</span>
+          </div>
+          <pre id="outDate"></pre>
+        </article>
+
+        <article class="verify-item">
+          <div class="card-header">
+            <h2 class="card-title">3. 防逃逸与原生伪装</h2>
+            <span id="badgeEscape" class="badge">检测中</span>
+          </div>
+          <pre id="outEscape"></pre>
+        </article>
+
+        <article class="verify-item">
+          <div class="card-header">
+            <h2 class="card-title">4. 增强防护（定位与 WebRTC）</h2>
+            <span id="badgeEnhanced" class="badge">待触发</span>
+          </div>
+          <div class="toolbar" style="margin-bottom: 8px">
+            <button id="geoBtn" class="btn btn-sm" type="button">读取 Geolocation</button>
+            <button id="rtcBtn" class="btn btn-sm" type="button">检测 WebRTC ICE</button>
+          </div>
+          <pre id="outEnhanced">点击上方按钮触发实时定位或 WebRTC 候选探测。</pre>
+        </article>
+
+        <article class="verify-item" style="grid-column: 1 / -1">
+          <div class="card-header">
+            <h2 class="card-title">5. 深度全维指纹与稳定性（两次采样比对）</h2>
+            <span id="badgeFull" class="badge">检测中</span>
+          </div>
+          <pre id="outFull"></pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="verify.js"></script>
+  </body>
+</html>

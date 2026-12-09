@@ -1,1 +1,0 @@
-document.querySelector('#result').textContent=JSON.stringify({language:navigator.language,languages:navigator.languages,intl:Intl.DateTimeFormat().resolvedOptions(),offset:new Date().getTimezoneOffset(),localTime:new Date().toLocaleString(),hours:new Date().getHours(),nativeString:new Date().toString(),userAgent:navigator.userAgent},null,2);
